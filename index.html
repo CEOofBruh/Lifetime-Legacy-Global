@@ -156,7 +156,7 @@
 <body>
 
     <div id="adminNotice">
-        🔑 ADMIN BYPASS ACTIVE — <a href="javascript:void(0)" onclick="executeRedirect()">Enter Site (index2.html) →</a>
+        🔑 ADMIN BYPASS ACTIVE — <a href="javascript:void(0)" onclick="executeRedirect()">Enter Master Ledger Vault (index2.html) →</a>
     </div>
 
     <div class="container">
@@ -198,9 +198,9 @@
 
     <script>
         // -------------------------------------------------------------
-        // 1. COUNTDOWN TIMER CONFIGURATION (11 Months, 30 Days = ~365 Days)
+        // 1. FIXED PERSISTENT COUNTDOWN TIMER (November 1, 2027 UTC)
         // -------------------------------------------------------------
-        const TARGET_DATE = new Date().getTime() + (365 * 24 * 60 * 60 * 1000);
+        const TARGET_DATE = new Date(Date.UTC(2027, 10, 1, 0, 0, 0)).getTime();
 
         function updateCountdown() {
             const now = new Date().getTime();
@@ -234,10 +234,9 @@
         const ADMIN_PASSPHRASE = "LLG2026";
         const TARGET_FILE = "index2.html";
 
-        // Dynamically resolve GitHub Pages subpath/root directory
         function getGitHubPagesRedirectUrl() {
             const pathSegments = window.location.pathname.split('/');
-            pathSegments.pop(); // Remove index.html or trailing filename
+            pathSegments.pop(); // Remove index.html or current file
             const folderPath = pathSegments.join('/');
             const prefix = folderPath.endsWith('/') ? folderPath : folderPath + '/';
             return window.location.origin + prefix + TARGET_FILE;
@@ -264,7 +263,6 @@
                 status.style.color = "#d4af37";
             }
 
-            // Redirect smoothly to index2.html
             setTimeout(executeRedirect, 150);
         }
 
@@ -273,13 +271,13 @@
             activateAdminBypass();
         }
 
-        // Auto-check existing local storage admin session
+        // Auto-check local storage active admin session
         if (localStorage.getItem('llg_admin_access') === 'true') {
             const notice = document.getElementById('adminNotice');
             if (notice) notice.style.display = 'block';
         }
 
-        // Triple-click logo handler (1-second decay)
+        // Triple-click handler with 1-second decay timer
         let clickCount = 0;
         let clickTimer = null;
         const logo = document.getElementById('adminLogoTrigger');
