@@ -104,104 +104,102 @@
                 <div style="background: #f9fafb; border: 1px solid var(--card-border); border-radius: 10px; padding: 1.5rem; display: grid; grid-template-columns: 360px 1fr; gap: 1.5rem; align-items: start;">
                     
                     <!-- LEFT: SVG MULTI-TIER PYRAMID MATRIX DIAGRAM & LEGEND -->
-                    <div style="background: #0a0c10; border: 1px solid var(--card-border); padding: 1.2rem; text-align: center; border-radius: 8px;">
+                    <div style="background: #ffffff; border: 1px solid var(--card-border); padding: 1.25rem; text-align: center; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);">
                         
-                        <span style="font-size: 0.65rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.8rem;">
+                        <span style="font-size: 0.68rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 0.9rem;">
                             FIG 1.0 • VANCE BRANCH MATRIX AUDIT
                         </span>
 
                         <!-- DISCREET CLICK TRIGGER (CLEAN ID FOR CSP COMPLIANCE) -->
-                        <div id="triggerHologramModal" style="cursor: pointer; position: relative;" title="Inspect 3D matrix structure">
+                        <div id="triggerHologramModal" style="cursor: pointer; position: relative; padding: 0.5rem 0;" title="Inspect 3D matrix structure">
                             
-                            <!-- Pure SVG MLM Pyramid -->
+                            <!-- Pure SVG MLM Pyramid (Sanitized Light Theme) -->
                             <svg width="320" height="240" viewBox="0 0 320 240" style="margin: 0 auto; display: block;">
-                                <defs>
-                                    <filter id="goldGlow">
-                                        <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
-                                        <feMerge>
-                                            <feMergeNode in="coloredBlur"/>
-                                            <feMergeNode in="SourceGraphic"/>
-                                        </feMerge>
-                                    </filter>
-                                </defs>
+                                <!-- Subtle Structure Guides -->
+                                <polygon points="160,15 20,230 300,230" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3 3"/>
+                                <line x1="20" y1="90" x2="300" y2="90" stroke="#e5e7eb" stroke-dasharray="2 2"/>
+                                <line x1="20" y1="160" x2="300" y2="160" stroke="#e5e7eb" stroke-dasharray="2 2"/>
 
-                                <polygon points="160,15 20,230 300,230" fill="none" stroke="rgba(212, 175, 55, 0.15)" stroke-width="1" stroke-dasharray="3 3"/>
-                                <line x1="20" y1="90" x2="300" y2="90" stroke="rgba(212, 175, 55, 0.2)" stroke-dasharray="2 2"/>
-                                <line x1="20" y1="160" x2="300" y2="160" stroke="rgba(212, 175, 55, 0.2)" stroke-dasharray="2 2"/>
+                                <!-- Tier 1 to Tier 2 Vector Lines -->
+                                <line x1="160" y1="30" x2="80" y2="90" stroke="#111827" stroke-width="1.75"/>
+                                <line x1="160" y1="30" x2="160" y2="90" stroke="#111827" stroke-width="1.75"/>
+                                <line x1="160" y1="30" x2="240" y2="90" stroke="#111827" stroke-width="1.75"/>
 
-                                <line x1="160" y1="30" x2="80" y2="90" stroke="#d4af37" stroke-width="2" filter="url(#goldGlow)"/>
-                                <line x1="160" y1="30" x2="160" y2="90" stroke="#d4af37" stroke-width="2" filter="url(#goldGlow)"/>
-                                <line x1="160" y1="30" x2="240" y2="90" stroke="#d4af37" stroke-width="2" filter="url(#goldGlow)"/>
+                                <!-- Tier 2 to Tier 3 Vector Lines -->
+                                <line x1="80" y1="90" x2="40" y2="160" stroke="#111827" stroke-width="1.5"/>
+                                <line x1="80" y1="90" x2="80" y2="160" stroke="#111827" stroke-width="1.5"/>
+                                <line x1="80" y1="90" x2="110" y2="160" stroke="#111827" stroke-width="1.5"/>
 
-                                <line x1="80" y1="90" x2="40" y2="160" stroke="#d4af37" stroke-width="1.8" filter="url(#goldGlow)"/>
-                                <line x1="80" y1="90" x2="80" y2="160" stroke="#d4af37" stroke-width="1.8" filter="url(#goldGlow)"/>
-                                <line x1="80" y1="90" x2="110" y2="160" stroke="#d4af37" stroke-width="1.8" filter="url(#goldGlow)"/>
+                                <line x1="160" y1="90" x2="135" y2="160" stroke="#111827" stroke-width="1.5"/>
+                                <line x1="160" y1="90" x2="160" y2="160" stroke="#111827" stroke-width="1.5"/>
+                                <line x1="160" y1="90" x2="185" y2="160" stroke="#111827" stroke-width="1.5"/>
 
-                                <line x1="160" y1="90" x2="135" y2="160" stroke="#d4af37" stroke-width="1.8" filter="url(#goldGlow)"/>
-                                <line x1="160" y1="90" x2="160" y2="160" stroke="#d4af37" stroke-width="1.8" filter="url(#goldGlow)"/>
-                                <line x1="160" y1="90" x2="185" y2="160" stroke="#d4af37" stroke-width="1.8" filter="url(#goldGlow)"/>
+                                <line x1="240" y1="90" x2="210" y2="160" stroke="#111827" stroke-width="1.5"/>
+                                <line x1="240" y1="90" x2="240" y2="160" stroke="#111827" stroke-width="1.5"/>
+                                <line x1="240" y1="90" x2="280" y2="160" stroke="#111827" stroke-width="1.5"/>
 
-                                <line x1="240" y1="90" x2="210" y2="160" stroke="#d4af37" stroke-width="1.8" filter="url(#goldGlow)"/>
-                                <line x1="240" y1="90" x2="240" y2="160" stroke="#d4af37" stroke-width="1.8" filter="url(#goldGlow)"/>
-                                <line x1="240" y1="90" x2="280" y2="160" stroke="#d4af37" stroke-width="1.8" filter="url(#goldGlow)"/>
+                                <!-- Tier 3 to Tier 4 Expansion Traces -->
+                                <line x1="40" y1="160" x2="30" y2="220" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 3"/>
+                                <line x1="110" y1="160" x2="105" y2="220" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 3"/>
+                                <line x1="160" y1="160" x2="160" y2="220" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 3"/>
+                                <line x1="210" y1="160" x2="215" y2="220" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 3"/>
+                                <line x1="280" y1="160" x2="290" y2="220" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 3"/>
 
-                                <line x1="40" y1="160" x2="30" y2="220" stroke="rgba(212, 175, 55, 0.5)" stroke-width="1.2" stroke-dasharray="2 2"/>
-                                <line x1="110" y1="160" x2="105" y2="220" stroke="rgba(212, 175, 55, 0.5)" stroke-width="1.2" stroke-dasharray="2 2"/>
-                                <line x1="160" y1="160" x2="160" y2="220" stroke="rgba(212, 175, 55, 0.5)" stroke-width="1.2" stroke-dasharray="2 2"/>
-                                <line x1="210" y1="160" x2="215" y2="220" stroke="rgba(212, 175, 55, 0.5)" stroke-width="1.2" stroke-dasharray="2 2"/>
-                                <line x1="280" y1="160" x2="290" y2="220" stroke="rgba(212, 175, 55, 0.5)" stroke-width="1.2" stroke-dasharray="2 2"/>
+                                <!-- Tier 1: Founder Node -->
+                                <circle cx="160" cy="30" r="7" fill="#111827" stroke="#ffffff" stroke-width="2"/>
+                                <text x="160" y="16" fill="#111827" font-size="9" font-family="Inter, sans-serif" text-anchor="middle" font-weight="700" letter-spacing="0.04em">FOUNDER (1)</text>
 
-                                <circle cx="160" cy="30" r="7" fill="#fff" stroke="#d4af37" stroke-width="2.5" filter="url(#goldGlow)"/>
-                                <text x="160" y="18" fill="#d4af37" font-size="9" font-family="monospace" text-anchor="middle" font-weight="bold">FOUNDER (1)</text>
+                                <!-- Tier 2: Regional Director Nodes -->
+                                <circle cx="80" cy="90" r="6" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+                                <circle cx="160" cy="90" r="6" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+                                <circle cx="240" cy="90" r="6" fill="#ffffff" stroke="#111827" stroke-width="2"/>
 
-                                <circle cx="80" cy="90" r="6" fill="#fff" stroke="#d4af37" stroke-width="2" filter="url(#goldGlow)"/>
-                                <circle cx="160" cy="90" r="6" fill="#fff" stroke="#d4af37" stroke-width="2" filter="url(#goldGlow)"/>
-                                <circle cx="240" cy="90" r="6" fill="#fff" stroke="#d4af37" stroke-width="2" filter="url(#goldGlow)"/>
+                                <!-- Tier 3: Senior Associate Nodes -->
+                                <circle cx="40" cy="160" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.75"/>
+                                <circle cx="80" cy="160" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.75"/>
+                                <circle cx="110" cy="160" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.75"/>
+                                <circle cx="135" cy="160" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.75"/>
+                                <circle cx="160" cy="160" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.75"/>
+                                <circle cx="185" cy="160" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.75"/>
+                                <circle cx="210" cy="160" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.75"/>
+                                <circle cx="240" cy="160" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.75"/>
+                                <circle cx="280" cy="160" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.75"/>
 
-                                <circle cx="40" cy="160" r="4.5" fill="#fff" stroke="#d4af37" stroke-width="1.5"/>
-                                <circle cx="80" cy="160" r="4.5" fill="#fff" stroke="#d4af37" stroke-width="1.5"/>
-                                <circle cx="110" cy="160" r="4.5" fill="#fff" stroke="#d4af37" stroke-width="1.5"/>
-                                <circle cx="135" cy="160" r="4.5" fill="#fff" stroke="#d4af37" stroke-width="1.5"/>
-                                <circle cx="160" cy="160" r="4.5" fill="#fff" stroke="#d4af37" stroke-width="1.5"/>
-                                <circle cx="185" cy="160" r="4.5" fill="#fff" stroke="#d4af37" stroke-width="1.5"/>
-                                <circle cx="210" cy="160" r="4.5" fill="#fff" stroke="#d4af37" stroke-width="1.5"/>
-                                <circle cx="240" cy="160" r="4.5" fill="#fff" stroke="#d4af37" stroke-width="1.5"/>
-                                <circle cx="280" cy="160" r="4.5" fill="#fff" stroke="#d4af37" stroke-width="1.5"/>
-
-                                <rect x="25" y="220" width="10" height="10" fill="none" stroke="rgba(212,175,55,0.4)"/>
-                                <rect x="100" y="220" width="10" height="10" fill="none" stroke="rgba(212,175,55,0.4)"/>
-                                <rect x="155" y="220" width="10" height="10" fill="none" stroke="rgba(212,175,55,0.4)"/>
-                                <rect x="210" y="220" width="10" height="10" fill="none" stroke="rgba(212,175,55,0.4)"/>
-                                <rect x="285" y="220" width="10" height="10" fill="none" stroke="rgba(212,175,55,0.4)"/>
+                                <!-- Tier 4: Pending Vectors -->
+                                <rect x="25" y="220" width="10" height="10" rx="2" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+                                <rect x="100" y="220" width="10" height="10" rx="2" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+                                <rect x="155" y="220" width="10" height="10" rx="2" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+                                <rect x="210" y="220" width="10" height="10" rx="2" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+                                <rect x="285" y="220" width="10" height="10" rx="2" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
                             </svg>
                         </div>
 
                         <!-- DIAGRAM LEGEND BOX -->
-                        <div style="margin-top: 1rem; padding: 0.8rem; background: rgba(255, 255, 255, 0.04); border: 1px solid #262933; border-radius: 6px; text-align: left; font-size: 0.72rem;">
-                            <span style="color: #d4af37; font-weight: bold; display: block; margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.5px; border-bottom: 1px solid rgba(212,175,55,0.2); padding-bottom: 0.3rem;">
+                        <div style="margin-top: 1rem; padding: 0.9rem 1rem; background: #f9fafb; border: 1px solid var(--card-border); border-radius: 8px; text-align: left; font-size: 0.74rem;">
+                            <span style="color: var(--text-main); font-weight: 700; display: block; margin-bottom: 0.55rem; text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.05em; border-bottom: 1px solid var(--card-border); padding-bottom: 0.35rem;">
                                 🔑 MATRIX DIAGRAM LEGEND
                             </span>
-                            <div style="display: flex; flex-direction: column; gap: 0.4rem; color: #e5e7eb;">
+                            <div style="display: flex; flex-direction: column; gap: 0.45rem; color: var(--text-main);">
                                 <div style="display: flex; align-items: center; gap: 0.6rem;">
-                                    <span style="display: inline-block; width: 10px; height: 10px; background: #fff; border: 2px solid #d4af37; border-radius: 50%;"></span>
+                                    <span style="display: inline-block; width: 10px; height: 10px; background: #ffffff; border: 2px solid #111827; border-radius: 50%;"></span>
                                     <span><strong>Active Executive Node</strong> (Tiers 1–3)</span>
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 0.6rem;">
-                                    <span style="display: inline-block; width: 10px; height: 10px; border: 1px solid rgba(212,175,55,0.6);"></span>
-                                    <span style="color: #9ca3af;">Pending Vector / Tier 4</span>
+                                    <span style="display: inline-block; width: 10px; height: 10px; background: #f9fafb; border: 1px solid #9ca3af; border-radius: 2px;"></span>
+                                    <span style="color: var(--text-muted);">Pending Vector / Tier 4</span>
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 0.6rem;">
-                                    <span style="display: inline-block; width: 14px; height: 2px; background: #d4af37;"></span>
-                                    <span><strong>Gold Residual Vector Line</strong></span>
+                                    <span style="display: inline-block; width: 14px; height: 2px; background: #111827;"></span>
+                                    <span><strong>Primary Residual Vector Line</strong></span>
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 0.6rem;">
-                                    <span style="display: inline-block; width: 14px; height: 0; border-top: 2px dashed rgba(212,175,55,0.5);"></span>
-                                    <span style="color: #9ca3af;">Downline Expansion Trace</span>
+                                    <span style="display: inline-block; width: 14px; height: 0; border-top: 2px dashed #9ca3af;"></span>
+                                    <span style="color: var(--text-muted);">Downline Expansion Trace</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div style="margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid #1f242d; font-size: 0.7rem; color: #d4af37;">
+                        <div style="margin-top: 0.9rem; padding-top: 0.65rem; border-top: 1px solid var(--card-border); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted);">
                             HIERARCHY: TRIANGULAR LEVERAGE MATRIX
                         </div>
                     </div>
@@ -243,7 +241,7 @@
                                 <br><br>
                                 <strong>1. First 2 digits:</strong> Count the total solid <strong>Active Executive Nodes</strong> in Marcus's branch (Tiers 1–3).
                                 <br>
-                                <strong>2. Last 2 digits:</strong> Count the total glowing <strong>Gold Residual Vector Lines</strong> channeling payout down his matrix.
+                                <strong>2. Last 2 digits:</strong> Count the total <strong>Primary Residual Vector Lines</strong> channeling payout down his matrix.
                             </p>
                         </div>
 
@@ -267,25 +265,25 @@
     <div id="projectionModal" class="modal-overlay">
         <div class="modal-content" style="width: 850px; max-width: 95vw; text-align: left;">
             
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); padding-bottom: 0.8rem; margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); padding-bottom: 0.85rem; margin-bottom: 1rem;">
                 <div>
-                    <span id="modalHologramTag" class="hero-tag" style="color: #ffffff; margin-bottom: 0.3rem;">NETWORK GEOMETRY VISUALIZER</span>
-                    <h4 id="modalHologramTitle" style="margin: 0.2rem 0 0 0; color: var(--text-main);">DOWNLINE MATRIX TOPOLOGY</h4>
+                    <span id="modalHologramTag" class="hero-tag" style="margin-bottom: 0.35rem;">NETWORK GEOMETRY VISUALIZER</span>
+                    <h4 id="modalHologramTitle" style="margin: 0.15rem 0 0 0; color: var(--text-main); font-size: 1rem; font-weight: 700;">DOWNLINE MATRIX TOPOLOGY</h4>
                 </div>
-                <button id="closeHologramBtn" class="modal-close" style="position: static;">✕ CLOSE</button>
+                <button id="closeHologramBtn" class="modal-close" style="position: static;">✕ Close</button>
             </div>
 
             <!-- 3D Canvas Container -->
-            <div id="hologramCanvasContainer" style="width: 100%; height: 480px; background: #000; border: 1px solid var(--card-border); border-radius: 8px; position: relative; overflow: hidden; cursor: grab;">
+            <div id="hologramCanvasContainer" style="width: 100%; height: 480px; background: #f4f5f7; border: 1px solid var(--card-border); border-radius: 8px; position: relative; overflow: hidden; cursor: grab;">
                 
-                <div id="controlsHud" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; color: #f3f4f6; background: rgba(10,12,16,0.85); padding: 0.5rem 0.85rem; border: 1px solid rgba(212,175,55,0.4); border-radius: 6px; pointer-events: none; text-align: left;">
+                <div id="controlsHud" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; color: var(--text-main); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(4px); padding: 0.55rem 0.85rem; border: 1px solid var(--card-border); border-radius: 6px; pointer-events: none; text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
                     <div>🖱️ <strong>Left Click + Drag:</strong> Rotate 360°</div>
                     <div>🔍 <strong>Scroll:</strong> Zoom In/Out</div>
                     <div>🖐️ <strong>Right Click + Drag:</strong> Pan Vector</div>
                 </div>
 
-                <div id="hologramStatusText" style="position: absolute; bottom: 12px; right: 12px; font-size: 0.68rem; color: #d1d5db; background: rgba(10,12,16,0.85); padding: 0.35rem 0.7rem; border-radius: 4px; pointer-events: none;">
-                    STATUS: NETWORK STRUCTURE STABLE • TIER 1-3 LINKED
+                <div id="hologramStatusText" style="position: absolute; bottom: 12px; right: 12px; font-size: 0.68rem; font-weight: 600; color: var(--accent-green); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(4px); padding: 0.35rem 0.75rem; border: 1px solid var(--card-border); border-radius: 999px; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                    ● NETWORK STRUCTURE STABLE • TIER 1–3 LINKED
                 </div>
             </div>
 
