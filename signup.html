@@ -6,7 +6,7 @@
     <!-- Content Security Policy (CSP) Header for Client Protection -->
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
-        script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;
+        script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;
         style-src 'self' 'unsafe-inline';
         img-src 'self' data: https:;
         connect-src 'self' https://clnqxwyewtzofeiyzrbk.supabase.co wss://clnqxwyewtzofeiyzrbk.supabase.co;
@@ -36,8 +36,8 @@
             </a>
             <ul>
                 <li><a href="index.html">Partner Login</a></li>
-                <li><a href="signup.html" class="gold-text active-link">Register ID</a></li>
-                <li><a href="index2.html" class="subtle-link" title="Partner Vault">Archive</a></li>
+                <li><a href="signup.html" class="gold-text">Register ID</a></li>
+                <li><a href="index2.html" title="Partner Vault">Archive</a></li>
             </ul>
         </nav>
     </header>
@@ -49,9 +49,9 @@
             <!-- Left Info Panel -->
             <div class="hero-content">
                 <span class="hero-tag">Begin Your Financial Renaissance</span>
-                <h1>Initialize Your <br><span class="gold-text">Associate Identity</span></h1>
+                <h1 class="hero-title">Initialize Your <br><span class="gold-text">Associate Identity</span></h1>
                 
-                <p class="hero-description">
+                <p class="hero-subtitle">
                     Join an elite global network of high-converting partners. Gain immediate access to tier-locked masterclasses, residual bonus pools, and executive marketing tools.
                 </p>
 
@@ -130,38 +130,89 @@
             </div>
 
         </div>
-        <!-- Dynamic Affiliate Pop-up Modal (Public Onboarding Pages Only) -->
-<div id="simulatedAdModal" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.85); align-items: center; justify-content: center; backdrop-filter: blur(5px);">
-    <div style="background: #0a0c10; border: 1px solid var(--gold); border-radius: 12px; max-width: 440px; width: 90%; padding: 1.5rem; box-shadow: 0 0 35px rgba(212, 175, 55, 0.3); position: relative; text-align: center;">
-        
-        <!-- Dismiss Button -->
-        <button id="closeAdBtn" style="position: absolute; top: 12px; right: 14px; background: transparent; border: none; color: var(--gold); font-size: 1.2rem; cursor: pointer; font-weight: bold;">✕</button>
-        
-        <span class="hero-tag" style="font-size: 0.65rem; margin-bottom: 0.8rem; display: inline-block;">NETWORK CAPACITY BULLETIN</span>
-        
-        <h3 style="color: var(--gold); margin-bottom: 0.6rem; font-size: 1.2rem; text-transform: uppercase;">BE A LIFETIME LEGACY AFFILIATE NOW</h3>
-        
-        <!-- Dynamic Slots Display -->
-        <div style="background: rgba(212, 175, 55, 0.08); border: 1px dashed var(--gold); border-radius: 8px; padding: 0.9rem; margin: 1rem 0;">
-            <span id="adSlotsCounter" style="color: var(--accent-red, #ff4d4d); font-weight: bold; font-family: var(--font-mono, monospace); font-size: 1.4rem; display: block; margin-bottom: 0.2rem;">
-                Calculating remaining slots...
-            </span>
-            <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Limited Partner Slots Remaining</span>
+
+        <!-- Dynamic Affiliate Pop-up Modal (100% existing style.css classes) -->
+        <div id="simulatedAdModal" class="modal-overlay">
+            <div class="modal-content">
+                
+                <button id="closeAdBtn" class="modal-close">✕</button>
+                
+                <span class="hero-tag">NETWORK CAPACITY BULLETIN</span>
+                
+                <h2>BE A LIFETIME LEGACY AFFILIATE NOW</h2>
+
+                <!-- Integrated Persistent Countdown -->
+                <div class="feature-card">
+                    <div>
+                        <h4 id="days">00</h4>
+                        <p>Days</p>
+                    </div>
+                    <div>
+                        <h4 id="hours">00</h4>
+                        <p>Hours</p>
+                    </div>
+                    <div>
+                        <h4 id="minutes">00</h4>
+                        <p>Minutes</p>
+                    </div>
+                    <div>
+                        <h4 id="seconds">00</h4>
+                        <p>Seconds</p>
+                    </div>
+                </div>
+                
+                <!-- Dynamic Slots Display -->
+                <div class="feature-card">
+                    <div>
+                        <h4 id="adSlotsCounter">Calculating remaining slots...</h4>
+                        <p>Limited Partner Slots Remaining</p>
+                    </div>
+                </div>
+
+                <p class="subtitle">
+                    Secure your node before associate allocation reaches global ceiling. Direct downline revenue splits activate immediately upon tier elevation.
+                </p>
+
+                <button id="adActionBtn" class="btn-primary">CLAIM AFFILIATE POSITION</button>
+            </div>
         </div>
-
-        <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 1.2rem;">
-            Secure your node before associate allocation reaches global ceiling. Direct downline revenue splits activate immediately upon tier elevation.
-        </p>
-
-        <button id="adActionBtn" class="btn-primary" style="width: 100%; font-size: 0.85rem; padding: 0.6rem;">CLAIM AFFILIATE POSITION</button>
-    </div>
-</div>
     </main>
 
     <!-- Footer -->
     <footer>
         <p>&copy; 2025–2026 Lifetime Legacy Global Network. All Rights Reserved. <span class="latin-motto" title="Growth Through Synergy">Secretum In Unitate</span>.</p>
     </footer>
+
+    <!-- Fixed Persistent Countdown Script (November 1, 2027 UTC) -->
+    <script>
+        const TARGET_DATE = new Date(Date.UTC(2027, 10, 1, 0, 0, 0)).getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = TARGET_DATE - now;
+
+            if (distance < 0) {
+                document.getElementById('days').textContent = "00";
+                document.getElementById('hours').textContent = "00";
+                document.getElementById('minutes').textContent = "00";
+                document.getElementById('seconds').textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
 
 </body>
 </html>
