@@ -305,7 +305,7 @@ input[type="password"]:focus {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* Badge & Tag Styling (Solid Black Pill like Reference) */
+/* Badge & Tag Styling */
 .hero-tag {
     display: inline-block;
     padding: 0.3rem 0.75rem;
@@ -444,18 +444,24 @@ input[type="password"]:focus {
     background: #ffffff;
     border: 1px solid var(--card-border);
     border-radius: 12px;
-    padding: 1.75rem;
+    padding: 2rem 1.75rem;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
     position: relative;
 }
 
 .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
     background: #ffffff;
     border: 1px solid var(--card-border);
     color: var(--text-muted);
     font-family: var(--font-primary);
     font-weight: 500;
-    padding: 0.35rem 0.85rem;
+    padding: 0.35rem 0.7rem;
     cursor: pointer;
     font-size: 0.8rem;
     border-radius: 6px;
@@ -465,6 +471,33 @@ input[type="password"]:focus {
 .modal-close:hover {
     background: #f3f4f6;
     color: var(--text-main);
+}
+
+.modal-content .hero-tag {
+    margin-bottom: 0.75rem;
+}
+
+.modal-content h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+
+.modal-content .feature-card {
+    justify-content: space-around;
+    text-align: center;
+}
+
+.modal-content #adSlotsCounter {
+    color: var(--accent-red);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.modal-content .subtitle {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0.75rem 0 1.25rem 0;
 }
 
 /* ==========================================
@@ -537,80 +570,4 @@ footer {
     .auth-card {
         padding: 1.5rem;
     }
-}
-
-/* ==========================================
-   MODAL COUNTDOWN & SLOTS ALIGNMENT
-   ========================================== */
-#simulatedAdModal .modal-content {
-    max-width: 460px;
-    width: 90%;
-    text-align: center;
-}
-
-#simulatedAdModal .modal-close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-}
-
-#simulatedAdModal .hero-tag {
-    margin-bottom: 0.75rem;
-}
-
-#simulatedAdModal h2 {
-    font-size: 1.2rem;
-    margin-bottom: 1.25rem;
-    letter-spacing: -0.02em;
-}
-
-.countdown-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.6rem;
-    margin-bottom: 1rem;
-}
-
-.time-box {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.15rem;
-    padding: 0.75rem 0.4rem;
-    margin-bottom: 0;
-}
-
-.time-number {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--text-main);
-    line-height: 1.2;
-}
-
-.time-label {
-    font-size: 0.65rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.slots-box {
-    justify-content: center;
-    text-align: center;
-    background: #f9fafb;
-    border-style: dashed;
-    margin-bottom: 1rem;
-}
-
-.slots-counter {
-    display: block;
-    color: var(--accent-red);
-    font-weight: 700;
-    font-size: 1.25rem;
-    margin-bottom: 0.2rem;
-}
-
-#simulatedAdModal .subtitle {
-    margin-bottom: 1.25rem;
 }
