@@ -264,7 +264,7 @@ function subscribeToGlobalUnlocks() {
             const noticeUser = newUnlock.unlocked_by_name || 'Associate';
             
             const banner = document.createElement('div');
-            banner.style.cssText = 'position:fixed; top:20px; right:20px; background:#0f1219; border:1px solid #d4af37; color:#d4af37; padding:12px 20px; border-radius:6px; z-index:99999; font-family:monospace; font-size:0.8rem; box-shadow:0 0 15px rgba(212,175,55,0.4);';
+            banner.style.cssText = 'position:fixed; top:20px; right:20px; background:#ffffff; border:1px solid #e5e7eb; color:#111827; padding:12px 20px; border-radius:8px; z-index:99999; font-family:Inter, sans-serif; font-size:0.82rem; box-shadow:0 10px 25px rgba(0,0,0,0.08);';
             banner.innerHTML = `<strong>🔓 GLOBAL UNLOCK:</strong> ${escapeHTML(noticeUser)} solved "${escapeHTML(noticeTitle)}"!`;
             document.body.appendChild(banner);
 
@@ -274,7 +274,7 @@ function subscribeToGlobalUnlocks() {
 }
 
 // ==========================================
-// 4. THREE.JS 3D HOLOGRAM ENGINE (WITH DIAGNOSTIC ERROR LOGGING)
+// 4. THREE.JS 3D HOLOGRAM ENGINE (LIGHT SAAS THEME)
 // ==========================================
 let hologramScene, hologramCamera, hologramRenderer, hologramControls, hologramAnimationId;
 let invertedApexNode = null;
@@ -311,13 +311,13 @@ window.closeProjectionModal = function(event) {
         if (container) {
             container.classList.remove('glitch-active');
             container.innerHTML = `
-                <div id="controlsHud" style="position: absolute; top: 12px; left: 12px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold); background: rgba(0,0,0,0.7); padding: 0.4rem 0.8rem; border: 1px solid rgba(212,175,55,0.3); border-radius: 4px; pointer-events: none; text-align: left;">
+                <div id="controlsHud" style="position: absolute; top: 12px; left: 12px; font-size: 0.72rem; color: var(--text-main); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(4px); padding: 0.55rem 0.85rem; border: 1px solid var(--card-border); border-radius: 6px; pointer-events: none; text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
                     <div>🖱️ <strong>Left Click + Drag:</strong> Rotate 360°</div>
                     <div>🔍 <strong>Scroll:</strong> Zoom In/Out</div>
                     <div>🖐️ <strong>Right Click + Drag:</strong> Pan Vector</div>
                 </div>
-                <div id="hologramStatusText" style="position: absolute; bottom: 12px; right: 12px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); background: rgba(0,0,0,0.7); padding: 0.3rem 0.6rem; border-radius: 4px; pointer-events: none;">
-                    STATUS: NETWORK STRUCTURE STABLE • TIER 1-3 LINKED
+                <div id="hologramStatusText" style="position: absolute; bottom: 12px; right: 12px; font-size: 0.68rem; font-weight: 600; color: var(--accent-green); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(4px); padding: 0.35rem 0.75rem; border: 1px solid var(--card-border); border-radius: 999px; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                    ● NETWORK STRUCTURE STABLE • TIER 1–3 LINKED
                 </div>`;
         }
         isSubspaceRevealed = false;
@@ -351,7 +351,8 @@ function initHologram3D() {
         const height = container.clientHeight || 400;
 
         hologramScene = new THREE.Scene();
-        hologramScene.background = new THREE.Color(0x020305);
+        // Light SaaS Canvas Background
+        hologramScene.background = new THREE.Color(0xf4f5f7);
 
         hologramCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
         hologramCamera.position.set(0, 1.5, 9);
@@ -375,10 +376,10 @@ function initHologram3D() {
             hologramControls.dampingFactor = 0.05;
         }
 
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
         hologramScene.add(ambientLight);
 
-        const pointLight = new THREE.PointLight(0xffd700, 2, 50);
+        const pointLight = new THREE.PointLight(0xffffff, 1.2, 50);
         pointLight.position.set(0, 5, 5);
         hologramScene.add(pointLight);
 
@@ -402,13 +403,12 @@ function initHologram3D() {
 
         const allStandardNodes = [...tier1, ...tier2, ...tier3];
 
+        // Charcoal Nodes
         const nodeGeometry = new THREE.SphereGeometry(0.18, 16, 16);
         const nodeMaterial = new THREE.MeshStandardMaterial({
-            color: 0xffd700,
-            emissive: 0xd4af37,
-            emissiveIntensity: 0.6,
-            roughness: 0.2,
-            metalness: 0.8
+            color: 0x111827,
+            roughness: 0.35,
+            metalness: 0.2
         });
 
         allStandardNodes.forEach((pos, idx) => {
@@ -418,7 +418,8 @@ function initHologram3D() {
             hologramScene.add(mesh);
         });
 
-        const lineMaterial = new THREE.LineBasicMaterial({ color: 0xffd700, linewidth: 2 });
+        // Charcoal Connecting Vector Lines
+        const lineMaterial = new THREE.LineBasicMaterial({ color: 0x111827, linewidth: 2 });
 
         tier2.forEach(target => {
             const geometry = new THREE.BufferGeometry().setFromPoints([tier1[0], target]);
@@ -452,7 +453,7 @@ function initHologram3D() {
         invertedApexNode.userData = { id: "SUB_APEX", type: "OCCULT_APEX" };
         occultLinesGroup.add(invertedApexNode);
 
-        const occultLineMaterial = new THREE.LineBasicMaterial({ color: 0xef4444, opacity: 0.8, transparent: true });
+        const occultLineMaterial = new THREE.LineBasicMaterial({ color: 0xef4444, opacity: 0.85, transparent: true });
         
         tier3.forEach(parentPos => {
             const geometry = new THREE.BufferGeometry().setFromPoints([parentPos, hiddenApexPos]);
@@ -462,7 +463,8 @@ function initHologram3D() {
 
         hologramScene.add(occultLinesGroup);
 
-        const gridHelper = new THREE.GridHelper(10, 10, 0xd4af37, 0x1f242d);
+        // Clean Light-Theme Floor Grid
+        const gridHelper = new THREE.GridHelper(10, 10, 0x111827, 0xd1d5db);
         gridHelper.position.y = -1.8;
         hologramScene.add(gridHelper);
 
@@ -486,7 +488,7 @@ function initHologram3D() {
                         "color: #ef4444; font-family: monospace; font-size: 12px; font-weight: bold;"
                     );
                 } else {
-                    clickedObject.material.color.setHex(0xffd700);
+                    clickedObject.material.color.setHex(0x2563eb);
                 }
             }
         });
@@ -509,14 +511,15 @@ function initHologram3D() {
 
                     if (modalTag) {
                         modalTag.textContent = "CRITICAL: GEOMETRY CORRUPTION";
-                        modalTag.style.color = "var(--accent-red)";
+                        modalTag.style.background = "var(--accent-red)";
+                        modalTag.style.color = "#ffffff";
                     }
                     if (modalHeader) {
                         modalHeader.textContent = "THE TRUE MONARCH // ALL LEADS FEED ONE";
                         modalHeader.style.color = "var(--accent-red)";
                     }
                     if (statusOverlay) {
-                        statusOverlay.innerHTML = `<span style="color: var(--accent-red); font-weight: bold; letter-spacing: 1px;">STATUS: UNMASKED // ALL DOWNLINES CONVERGING ON SOLE RECEIVER</span>`;
+                        statusOverlay.innerHTML = `<span style="color: var(--accent-red); font-weight: bold; letter-spacing: 0.04em;">STATUS: UNMASKED // ALL DOWNLINES CONVERGING ON SOLE RECEIVER</span>`;
                     }
                 }
 
@@ -534,7 +537,7 @@ function initHologram3D() {
                     isVisageAligned = false;
                     hologramScene.traverse((obj) => {
                         if (obj.isMesh && obj.userData.type === "EXECUTIVE") {
-                            obj.material.color.setHex(0xffd700);
+                            obj.material.color.setHex(0x111827);
                         }
                     });
                 }
@@ -543,20 +546,21 @@ function initHologram3D() {
                     isSubspaceRevealed = false;
                     isVisageAligned = false;
                     occultLinesGroup.visible = false;
-                    hologramScene.background = new THREE.Color(0x020305);
+                    hologramScene.background = new THREE.Color(0xf4f5f7);
 
                     if (container) container.classList.remove('glitch-active');
 
                     if (modalTag) {
                         modalTag.textContent = "NETWORK GEOMETRY VISUALIZER";
-                        modalTag.style.color = "var(--gold)";
+                        modalTag.style.background = "#111827";
+                        modalTag.style.color = "#ffffff";
                     }
                     if (modalHeader) {
                         modalHeader.textContent = "DOWNLINE MATRIX TOPOLOGY";
-                        modalHeader.style.color = "var(--gold)";
+                        modalHeader.style.color = "var(--text-main)";
                     }
                     if (statusOverlay) {
-                        statusOverlay.textContent = "STATUS: NETWORK STRUCTURE STABLE • TIER 1-3 LINKED";
+                        statusOverlay.textContent = "● NETWORK STRUCTURE STABLE • TIER 1–3 LINKED";
                     }
                 }
             }
@@ -650,7 +654,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (error) throw error;
 
                 if (feedback) {
-                    feedback.style.color = "var(--gold)";
+                    feedback.style.color = "var(--accent-green)";
                     feedback.textContent = "Authentication successful! Entering dashboard...";
                 }
 
@@ -750,7 +754,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
 
                 if (feedback) {
-                    feedback.style.color = "var(--gold)";
+                    feedback.style.color = "var(--accent-green)";
                     feedback.textContent = "Identity verified! Redirecting to login...";
                 }
 
@@ -914,10 +918,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     fetchLeaderboard();
 
                     if (puzzleData.is_newly_unlocked) {
-                        feedback.style.color = "var(--gold)";
+                        feedback.style.color = "var(--accent-green)";
                         feedback.textContent = `Voucher Approved! First global solve! Awarded ${puzzleData.reward_coins} LC. Tier updated to ${updatedRank}.`;
                     } else {
-                        feedback.style.color = "var(--gold)";
+                        feedback.style.color = "var(--accent-green)";
                         feedback.textContent = `Voucher Approved! Node was already unlocked globally. Awarded ${puzzleData.reward_coins} LC for personal record!`;
                     }
                     inputField.value = "";
